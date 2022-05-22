@@ -8,7 +8,7 @@ The steps to create an image for use with KVM, `libvirt` and QEMU are documented
 
 - [OSX-KVM: Requirements & Installation][3]
 
-Once you have a working QCOW2 `.img` file, and `libvirt` VM (`.xml` definition for use with `virsh`), you are ready to [create a Vagrant Box as usual].
+Once you have a working QCOW2 `.img` file, and `libvirt` VM (`.xml` definition for use with `virsh`), you are ready to [create a Vagrant Box as usual][4].
 
 There is a helper script, [`package.sh`][5] in this repo which helps to run the same packaging command used to create the private LyraPhase-runner box.  To use this:
 
