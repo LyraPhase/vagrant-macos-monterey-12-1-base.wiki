@@ -26,7 +26,7 @@ There is a helper script, [`package.sh`][5] in this repo which helps to run the 
 3. Run `package.sh` and pass it your `.box` output filename:
 
         ./package.sh exampleuser-box-name-12-1-base.box
-4. Use for any testing, CI/CD projects that need a MacOS VM!
+4. Use for any testing, [CI/CD][6] projects that need a MacOS VM!
   - Place a `Vagrantfile` that references your `.box` URL and/or name in your project's directory
   - Run `vagrant up` as usual
 
@@ -35,3 +35,4 @@ There is a helper script, [`package.sh`][5] in this repo which helps to run the 
 [3]: https://github.com/kholia/OSX-KVM/#requirements
 [4]: https://www.vagrantup.com/docs/providers/virtualbox/boxes
 [5]: https://github.com/LyraPhase/vagrant-macos-monterey-12-1-base/blob/master/package.sh
+[6]: https://www.redhat.com/en/topics/devops/what-is-ci-cd
