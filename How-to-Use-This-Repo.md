@@ -25,10 +25,35 @@ There is a helper script, [`package.sh`][5] in this repo which helps to run the 
   - Replace `author` with your Vagrant Cloud or CI/CD username
 3. Run `package.sh` and pass it your `.box` output filename:
 
-        ./package.sh exampleuser-box-name-12-1-base.box
+       ./package.sh exampleuser-monterey-12-1-base.box
+
 4. Use for any testing, [CI/CD][6] projects that need a MacOS VM!
-  - Place a `Vagrantfile` that references your `.box` URL and/or name in your project's directory
-  - Run `vagrant up` as usual
+  - Plain Vagrant Box:
+    - Place a `Vagrantfile` that references your `.box` URL and/or name in your project's directory
+    - Run `vagrant up` as usual
+  - Test Kitchen:
+    - [Install `vagrant-libvirt` dependencies][7]
+    - Install `vagrant-libvirt` Vagrant plugin:
+
+       vagrant plugin install vagrant-libvirt
+
+    - Place a `.kitchen.libvirt.yml` in your cookbook's directory
+    - Under `driver` settings, set: `provider: libvirt`
+    - Reference the `.box` URL and/or name for any per-host MacOS platforms under test:
+
+          platforms:
+            - name: macos-12.1
+              lifecycle:
+                pre_converge:
+                - remote: sudo mkdir -p /tmp/kitchen
+                - remote: sudo chown -R vagrant:vagrant /tmp/kitchen
+              driver:
+                box: exampleuser/monterey-12-1-base
+                box_url: http://example-privatehost.local:8888/exampleuser-monterey-12-1-base.box
+                communicator: ssh
+                gui: true
+                customize:
+                  memory: 4096
 
 [1]: https://github.com/LyraPhase/vagrant-macos-monterey-12-1-base/blob/master/LICENSE-macOSMonterey.pdf
 [2]: https://github.com/kholia/OSX-KVM/
@@ -36,3 +61,4 @@ There is a helper script, [`package.sh`][5] in this repo which helps to run the 
 [4]: https://www.vagrantup.com/docs/providers/virtualbox/boxes
 [5]: https://github.com/LyraPhase/vagrant-macos-monterey-12-1-base/blob/master/package.sh
 [6]: https://www.redhat.com/en/topics/devops/what-is-ci-cd
+[7]: https://github.com/vagrant-libvirt/vagrant-libvirt#installation
