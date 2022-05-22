@@ -35,7 +35,7 @@ There is a helper script, [`package.sh`][5] in this repo which helps to run the 
     - [Install `vagrant-libvirt` dependencies][7]
     - Install `vagrant-libvirt` Vagrant plugin:
 
-       vagrant plugin install vagrant-libvirt
+          vagrant plugin install vagrant-libvirt
 
     - Place a `.kitchen.libvirt.yml` in your cookbook's directory
     - Under `driver` settings, set: `driver: vagrant`, & `provider: libvirt`
