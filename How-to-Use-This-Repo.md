@@ -19,7 +19,7 @@ There is a helper script, [`package.sh`][5] in this repo which helps to run the 
     - Change the hostname: `config.vm.hostname`
     - Change the NVRAM file path or name: `libvirt.nvram`
     - Assign more RAM: `libvirt.memory`
-    - Change number of CPUs: `CPU_SOCKETS`, `CPU_CORES`, `CPU_THREADS` (Hint: Stick to a well-known CPU topology for your Host)
+    - Change number of CPUs: `CPU_SOCKETS`, `CPU_CORES`, `CPU_THREADS` (Hint: Stick to a supported [well-known CPU topology for your Host][8])
   - It's not recommended to stray too far away from the default hardware configuration, unless you are experienced at using `libvirt` VM definitions for macOS
 2. Edit `info.json`:
   - Replace `author` with your Vagrant Cloud or CI/CD username
@@ -67,3 +67,4 @@ There is a helper script, [`package.sh`][5] in this repo which helps to run the 
 [5]: https://github.com/LyraPhase/vagrant-macos-monterey-12-1-base/blob/master/package.sh
 [6]: https://www.redhat.com/en/topics/devops/what-is-ci-cd
 [7]: https://github.com/vagrant-libvirt/vagrant-libvirt#installation
+[8]: https://web.archive.org/web/20220522003449/https://www.reddit.com/r/VFIO/comments/soua1b/questions_about_qemukvms_smp_parameter_and_cpu/
