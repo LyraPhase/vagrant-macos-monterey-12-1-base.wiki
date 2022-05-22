@@ -38,7 +38,12 @@ There is a helper script, [`package.sh`][5] in this repo which helps to run the 
        vagrant plugin install vagrant-libvirt
 
     - Place a `.kitchen.libvirt.yml` in your cookbook's directory
-    - Under `driver` settings, set: `provider: libvirt`
+    - Under `driver` settings, set: `driver: vagrant`, & `provider: libvirt`
+
+          driver:
+            name: vagrant
+            provider: libvirt
+
     - Reference the `.box` URL and/or name for any per-host MacOS platforms under test:
 
           platforms:
